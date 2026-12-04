@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IDÉNTA · Briefing de Marca, Insights &amp; Servicio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bosque: #063F32;
+      --bosque-deep: #042B22;
+      --lima: #B6E52B;
+      --lima-soft: #C9EE55;
+      --azul: #073B70;
+      --marfil: #F5F0E5;
+      --marfil-warm: #EBE3D2;
+      --marfil-line: #D6CDB9;
+      --cream: #FBF8F1;
+      --bg-canvas: #E6DFD0;
+
+      --font-brand: 'Syne', 'Cormorant Garamond', sans-serif;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      --shadow-card: 0 18px 44px rgba(6, 63, 50, 0.14), 0 4px 12px rgba(7, 59, 112, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 18% 8%, #faf6ed 0%, var(--bg-canvas) 65%, #dad2c0 100%);
+      color: var(--bosque);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: radial-gradient(var(--bosque) 0.7px, transparent 0.7px);
+      background-size: 14px 14px;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 90px;
+    }
+
+    /* Sticky Top Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(6, 63, 50, 0.96);
+      backdrop-filter: blur(10px);
+      color: var(--marfil);
+      padding: 11px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(182, 229, 43, 0.3);
+      box-shadow: 0 12px 30px rgba(6, 63, 50, 0.25);
+      margin-bottom: 22px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-id {
+      font-family: var(--font-brand);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      background: var(--lima);
+      color: var(--bosque);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .toolbar-sub {
+      font-size: 12.5px;
+      opacity: 0.9;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(245, 240, 229, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--marfil);
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn:hover { transform: translateY(-1px); background: rgba(245, 240, 229, 0.18); }
+
+    .btn-lima {
+      background: var(--lima);
+      color: var(--bosque);
+      border-color: var(--lima);
+      font-weight: 700;
+    }
+    .btn-lima:hover { background: var(--lima-soft); }
+
+    .btn-light {
+      background: var(--marfil);
+      color: var(--bosque);
+      border-color: var(--marfil);
+    }
+    .btn-light:hover { background: #ffffff; }
+
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--bosque);
+      border: 1.5px solid var(--bosque);
+    }
+    .btn-outline-dark:hover { background: rgba(6, 63, 50, 0.08); }
+
+    .btn-wa-block {
+      background: rgba(6, 63, 50, 0.08);
+      color: var(--bosque);
+      border: 1.5px solid rgba(6, 63, 50, 0.28);
+      font-size: 12px;
+      padding: 7px 12px;
+    }
+    .btn-wa-block:hover {
+      background: var(--bosque);
+      color: var(--lima);
+      border-color: var(--bosque);
+    }
+
+    /* Hero Card */
+    .hero {
+      background: var(--bosque);
+      color: var(--marfil);
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 20px;
+      background-image:
+        radial-gradient(circle at 88% 18%, rgba(182, 229, 43, 0.16), transparent 44%),
+        radial-gradient(circle at 10% 90%, rgba(7, 59, 112, 0.36), transparent 52%);
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--lima);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4.5vw, 44px);
+      line-height: 1.02;
+      margin: 0 0 10px;
+      font-weight: 700;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--lima);
+      font-weight: 600;
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      max-width: 720px;
+      opacity: 0.93;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .mode-card {
+      background: rgba(245, 240, 229, 0.08);
+      border: 1px solid rgba(182, 229, 43, 0.28);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+
+    .mode-card strong {
+      display: block;
+      color: var(--lima);
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+
+    .mode-card span {
+      font-size: 12.2px;
+      opacity: 0.9;
+    }
+
+    /* Progress Bar */
+    .progress-bar-card {
+      background: var(--cream);
+      border: 1px solid var(--marfil-line);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .progress-track {
+      flex: 1 1 240px;
+      height: 9px;
+      background: var(--marfil-warm);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--bosque) 0%, var(--azul) 60%, var(--lima) 100%);
+      transition: width 0.3s ease;
+    }
+
+    /* Quick Audio Guide Drawer */
+    .audio-guide-box {
+      display: none;
+      background: #ffffff;
+      border: 2px solid var(--bosque);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-card);
+    }
+    .audio-guide-box.open { display: block; }
+
+    .audio-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .audio-step {
+      background: var(--cream);
+      border: 1px solid var(--marfil-line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .audio-step h4 {
+      font-family: var(--font-brand);
+      font-size: 12.5px;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+      color: var(--azul);
+    }
+
+    .audio-step p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--bosque);
+    }
+
+    /* Block Cards */
+    .block-card {
+      background: var(--cream);
+      border: 1px solid var(--marfil-line);
+      border-radius: 16px;
+      padding: 22px 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(6, 63, 50, 0.06);
+    }
+
+    .block-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--marfil-line);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .block-num {
+      font-family: var(--font-brand);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--azul);
+      margin-bottom: 3px;
+    }
+
+    .block-title {
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.05;
+      margin: 0;
+      color: var(--bosque);
+    }
+
+    .block-goal {
+      font-size: 12.5px;
+      color: #2f5148;
+      margin: 4px 0 0;
+    }
+
+    .block-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .audio-done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--marfil-line);
+      background: #ffffff;
+      color: var(--bosque);
+      cursor: pointer;
+    }
+    .audio-done-toggle.active {
+      background: var(--bosque);
+      color: var(--lima);
+      border-color: var(--bosque);
+    }
+
+    /* Form Controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .q-group {
+      margin-bottom: 14px;
+    }
+    .q-group:last-child { margin-bottom: 0; }
+
+    label.q-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--bosque);
+      margin-bottom: 5px;
+    }
+
+    .q-hint {
+      display: block;
+      font-size: 11.8px;
+      font-weight: 400;
+      color: #46645b;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--marfil-line);
+      background: #ffffff;
+      color: var(--bosque);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      transition: border-color 0.15s ease;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--azul);
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    /* Selectable Chips */
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1.5px solid rgba(6, 63, 50, 0.24);
+      background: #ffffff;
+      color: var(--bosque);
+      font-family: var(--font-body);
+      font-size: 12.2px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--azul);
+    }
+
+    .chip.selected {
+      background: var(--bosque);
+      color: var(--lima);
+      border-color: var(--bosque);
+    }
+
+    /* Final Action Panel */
+    .finish-panel {
+      background: var(--bosque);
+      color: var(--marfil);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      margin-top: 22px;
+    }
+
+    .finish-panel h2 {
+      font-family: var(--font-display);
+      font-size: 32px;
+      margin: 0 0 6px;
+      color: var(--lima);
+    }
+
+    .finish-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .wa-config-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(245, 240, 229, 0.08);
+      border: 1px solid rgba(182, 229, 43, 0.3);
+    }
+
+    .wa-config-row label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--lima);
+      margin-bottom: 4px;
+    }
+
+    .wa-config-row input {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .submit-status {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(182, 229, 43, 0.16);
+      border: 1px solid var(--lima);
+      color: #ffffff;
+    }
+    .submit-status.show { display: block; }
+    .submit-status.warn {
+      background: rgba(255, 210, 90, 0.14);
+      border-color: #ffd25a;
+      color: #fff4d1;
+    }
+
+    .live-preview-wrap {
+      margin-top: 14px;
+      background: rgba(4, 43, 34, 0.72);
+      border: 1px solid rgba(245, 240, 229, 0.22);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .live-preview-wrap textarea {
+      width: 100%;
+      min-height: 145px;
+      background: #04251d;
+      color: var(--marfil);
+      border: 1px solid rgba(182, 229, 43, 0.25);
+      border-radius: 8px;
+      font-size: 12.2px;
+      line-height: 1.45;
+      margin-top: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--bosque);
+      color: var(--lima);
+      border: 1px solid var(--lima);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media print {
+      .toolbar, .no-print, .btn-wa-block, .audio-done-toggle { display: none !important; }
+      body { background: #ffffff !important; }
+      .block-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Sticky Toolbar -->
+    <div class="toolbar no-print">
+      <div class="brand-pill">
+        <span class="badge-id">IDÉNTA</span>
+        <span class="toolbar-sub">Briefing de Marca, Insights &amp; Servicio · Cusco, Perú</span>
+      </div>
+      <div class="toolbar-actions">
+        <a href="index.html" class="btn" title="Volver al brochure comercial">← Brochure</a>
+        <button type="button" class="btn" onclick="toggleAudioGuide()">🎙️ Modo Solo Audio (4 pasos)</button>
+        <button type="button" class="btn btn-light" onclick="copyBrief()">📋 Copiar Respuestas</button>
+        <button type="button" class="btn btn-lima" onclick="submitAndRedirect()">🚀 Enviar a IDÉNTA</button>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-kicker">Etapa 1 · Conocer el negocio · Encuentra lo que te hace único</div>
+      <h1>Tu Briefing de Marca <em>en 5 minutos</em></h1>
+      <p>
+        “El brief evita crear piezas bonitas que no expliquen por qué elegir tu local.” Responde solo lo que tengas claro: puedes escribir corto, tocar opciones o mandarme notas de voz por WhatsApp al <strong>990 518 451</strong>.
+      </p>
+      <div class="mode-switch">
+        <div class="mode-card">
+          <strong>✍️ Opción A · Escribe o toca opciones</strong>
+          <span>Llena los bloques que prefieras aquí mismo (se guardan solos) y al final envíalo con un clic por WhatsApp.</span>
+        </div>
+        <div class="mode-card">
+          <strong>🎙️ Opción B · Responde con Audios</strong>
+          <span>¿Sin tiempo de escribir? Toca el botón de audio en cualquier bloque o usa la guía rápida de 4 notas de voz.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress -->
+    <div class="progress-bar-card no-print">
+      <div>
+        <strong style="font-size:13px;">Avance del Briefing</strong>
+        <div id="progressText" style="font-size:12px;color:#46645b;">0 de 7 bloques iniciados</div>
+      </div>
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      <button type="button" class="btn btn-outline-dark" style="font-size:11.5px;padding:6px 11px;" onclick="window.print()">🖨️ Guardar PDF</button>
+    </div>
+
+    <!-- Quick 4-Audio Guide -->
+    <section id="audioGuideBox" class="audio-guide-box no-print">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div>
+          <strong style="font-family:var(--font-display);font-size:24px;color:var(--bosque);">Guía Rápida: Respóndeme en 4 Audios por WhatsApp</strong>
+          <div style="font-size:12.5px;color:#46645b;">Ideal si estás en cocina, en barra o sin tiempo para escribir.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline-dark" onclick="copyAudioScript()">📋 Copiar guía</button>
+          <a id="waAudioGuideBtn" href="https://wa.me/51990518451?text=Hola%20ID%C3%89NTA%2C%20te%20mando%20mi%20briefing%20por%20audio%20en%204%20notas%20de%20voz%3A" target="_blank" rel="noopener noreferrer" class="btn btn-lima">🎙️ Abrir WhatsApp (<span data-wa-display>990 518 451</span>)</a>
+        </div>
+      </div>
+      <div class="audio-steps-grid">
+        <div class="audio-step">
+          <h4>🎙️ Audio 1 · Qué buscas</h4>
+          <p>¿Qué te urge más (marca, contenido o web)? ¿Qué resultado en 3 meses haría que valga la pena? ¿Tienes fecha clave o algo que evitar?</p>
+        </div>
+        <div class="audio-step">
+          <h4>🎙️ Audio 2 · Marca y Producto</h4>
+          <p>¿Cómo nació el local, por qué ese nombre y cuál es tu plato/producto estrella? En 3 palabras, ¿cómo es tu marca y qué NO quiere parecer?</p>
+        </div>
+        <div class="audio-step">
+          <h4>🎙️ Audio 3 · Insights Clientes</h4>
+          <p>¿Quién te compra hoy, en qué ocasión te eligen y a quién quieres atraer más? ¿Qué elogian siempre y qué duda frena a quien aún no pide?</p>
+        </div>
+        <div class="audio-step">
+          <h4>🎙️ Audio 4 · Estilo y Sesión</h4>
+          <p>¿Qué 2 marcas admiras y por qué? ¿Quién puede salir en cámara (o prefieren manos/cocina)? ¿Qué días y horas tienen mejor luz para grabar?</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 1 -->
+    <section class="block-card" data-block="1">
+      <div class="block-head">
+        <div>
+          <div class="block-num">Bloque 1 de 7</div>
+          <h2 class="block-title">Tu Negocio &amp; Quién Toma las Decisiones</h2>
+          <p class="block-goal">Contexto operativo del local, canales actuales y persona que aprueba.</p>
+        </div>
+        <div class="block-head-actions no-print">
+          <a class="btn btn-wa-block" data-wa-block="1" data-wa-title="Tu Negocio y Decisor" href="https://wa.me/51990518451" target="_blank" rel="noopener noreferrer" onclick="markAudioSent(1)">🎙️ Responder por Audio</a>
+          <button type="button" class="audio-done-toggle" data-audiobtn="1" onclick="toggleAudioDone(1)">○ Enviado por audio</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="q-group">
+          <label class="q-label" for="b1_name">Nombre del negocio / marca</label>
+          <span class="q-hint">Si aún no tiene nombre, escribe "Por definir" y tus ideas.</span>
+          <input id="b1_name" type="text" placeholder="Ej. Fuego Andino / Por definir" oninput="saveState()" />
+        </div>
+        <div class="q-group">
+          <label class="q-label" for="b1_location">Ubicación exacta y horarios</label>
+          <span class="q-hint">Zona en Cusco (o ciudad), referencia y días de atención.</span>
+          <input id="b1_location" type="text" placeholder="Ej. San Blas, Cusco · Mar-Dom 12:30 a 22:30" oninput="saveState()" />
+        </div>
+      </div>
+
+      <div class="q-group">
+        <label class="q-label">¿En qué etapa está el negocio?</label>
+        <div class="chips-wrap" data-chip-group="b1_stage" data-multi="false">
+          <button type="button" class="chip" data-val="Por abrir / lanzamiento">Por abrir / lanzamiento</button>
+          <button type="button" class="chip" data-val="Recién abierto (< 6 meses)">Recién abierto (&lt; 6 meses)</button>
+          <button type="button" class="chip" data-val="En marcha buscando crecer">En marcha buscando crecer</button>
+          <button type="button" class="chip" data-val="Renovando imagen o carta">Renovando imagen o carta</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="q-group">
+          <label class="q-label" for="b1_channels">Redes, Maps o web actuales</label>
+          <input id="b1_channels" type="text" placeholder="Ej. @tulocal · Link Maps · WhatsApp" oninput="saveState()" />
+        </div>
+        <div class="q-group">
+          <label class="q-label" for="b1_decisor">Tu nombre, rol y quién aprueba las piezas</label>
+          <input id="b1_decisor" type="text" placeholder="Ej. Carlos (Dueño) · Apruebo yo y mi socia" oninput="saveState()" />
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 2 -->
+    <section class="block-card" data-block="2">
+      <div class="block-head">
+        <div>
+          <div class="block-num">Bloque 2 de 7</div>
+          <h2 class="block-title">Qué Quieres Lograr al Contratar</h2>
+          <p class="block-goal">Tu urgencia real, paquete de interés, meta a 90 días y expectativas.</p>
+        </div>
+        <div class="block-head-actions no-print">
+          <a class="btn btn-wa-block" data-wa-block="2" data-wa-title="Qué quieres lograr con el servicio" href="https://wa.me/51990518451" target="_blank" rel="noopener noreferrer" onclick="markAudioSent(2)">🎙️ Responder por Audio</a>
+          <button type="button" class="audio-done-toggle" data-audiobtn="2" onclick="toggleAudioDone(2)">○ Enviado por audio</button>
+        </div>
+      </div>
+
+      <div class="q-group">
+        <label class="q-label">¿Qué te urge resolver primero?</label>
+        <div class="chips-wrap" data-chip-group="b2_urgency" data-multi="true">
+          <button type="button" class="chip" data-val="Identidad de marca">Identidad de marca</button>
+          <button type="button" class="chip" data-val="Contenido constante (Reels/Fotos)">Contenido constante (Reels/Fotos)</button>
+          <button type="button" class="chip" data-val="Presencia Web / Carta digital">Presencia Web / Carta digital</button>
+          <button type="button" class="chip" data-val="Todo integrado">Todo integrado</button>
+        </div>
+      </div>
+
+      <div class="q-group">
+        <label class="q-label">Paquete o alcance que tienes en mente</label>
+        <div class="chips-wrap" data-chip-group="b2_package" data-multi="true">
+          <button type="button" class="chip" data-val="Mini Marca (S/ 450 único)">Mini Marca · S/ 450</button>
+          <button type="button" class="chip" data-val="Redes Esencial (S/ 250/mes)">Redes Esencial · S/ 250/mes</button>
+          <button type="button" class="chip" data-val="Redes Activo (S/ 500/mes)">Redes Activo · S/ 500/mes</button>
+          <button type="button" class="chip" data-val="Redes Crecimiento (S/ 800/mes)">Redes Crecimiento · S/ 800/mes</button>
+          <button type="button" class="chip" data-val="Página Menú Básica (Hasta S/ 800)">Página Menú · Hasta S/ 800</button>
+          <button type="button" class="chip" data-val="Página de Enlaces (S/ 400)">Página Enlaces · S/ 400</button>
+          <button type="button" class="chip" data-val="Quiero recomendación">Quiero recomendación</button>
+        </div>
+      </div>
+
+      <div class="q-group">
+        <label class="q-label">Objetivo comercial #1 en los próximos 3 meses</label>
+        <div class="chips-wrap" data-chip-group="b2_goal" data-multi="true">
+          <button type="button" class="chip" data-val="Más visitas al local">Más visitas al local</button>
+          <button type="button" class="chip" data-val="Más reservas / pedidos WhatsApp">Más reservas / WhatsApp</button>
+          <button type="button" class="chip" data-val="Posicionar carta o producto nuevo">Posicionar producto nuevo</button>
+          <button type="button" class="chip" data-val="Subir percepción de valor">Subir percepción de valor</button>
+          <button type="button" class="chip" data-val="Atraer más turistas">Atraer más turistas</button>
+          <button type="button" class="chip" data-val="Fidelizar público local">Fidelizar público local</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="q-group">
+          <label class="q-label" for="b2_success">¿Cómo sabrías en 3 meses que valió la pena?</label>
+          <textarea id="b2_success" placeholder="Ej. Llenar mesas entre semana, que nos reconozcan por nuestros platos de autor, dejar de improvisar posts..." oninput="saveState()"></textarea>
+        </div>
+        <div class="q-group">
+          <label class="q-label" for="b2_fears">Experiencias pasadas, fechas clave o qué NO quieres</label>
+          <textarea id="b2_fears" placeholder="Ej. Antes nos entregaban diseños genéricos o tardaban mucho. Queremos lanzar nueva carta el día 15..." oninput="saveState()"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 3 -->
+    <section class="block-card" data-block="3">
+      <div class="block-head">
+        <div>
+          <div class="block-num">Bloque 3 de 7</div>
+          <h2 class="block-title">Historia, Propósito &amp; Personalidad de Marca</h2>
+          <p class="block-goal">La esencia para diseñar tu identidad visual y verbal sin clichés.</p>
+        </div>
+        <div class="block-head-actions no-print">
+          <a class="btn btn-wa-block" data-wa-block="3" data-wa-title="Historia y Personalidad de Marca" href="https://wa.me/51990518451" target="_blank" rel="noopener noreferrer" onclick="markAudioSent(3)">🎙️ Responder por Audio</a>
+          <button type="button" class="audio-done-toggle" data-audiobtn="3" onclick="toggleAudioDone(3)">○ Enviado por audio</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="q-group">
+          <label class="q-label" for="b3_story">¿Cómo nació el negocio y por qué se llama así?</label>
+          <textarea id="b3_story" placeholder="Cuenta breve quiénes empezaron, qué los motivó y el significado del nombre..." oninput="saveState()"></textarea>
+        </div>
+        <div class="q-group">
+          <label class="q-label" for="b3_memory">Cuando alguien se va o termina su pedido, ¿qué quieres que diga al recomendarlo?</label>
+          <textarea id="b3_memory" placeholder="Ej. 'Tienes que ir, la atención y el sabor se sienten hechos con cariño y otro nivel'..." oninput="saveState()"></textarea>
+        </div>
+      </div>
+
+      <div class="q-group">
+        <label class="q-label">Elige 3 a 5 rasgos que SÍ describen la personalidad de tu marca</label>
+        <div class="chips-wrap" data-chip-group="b3_traits" data-multi="true">
+          <button type="button" class="chip" data-val="Vanguardista">Vanguardista</button>
+          <button type="button" class="chip" data-val="Cálida">Cálida</button>
+          <button type="button" class="chip" data-val="Artesanal">Artesanal</button>
+          <button type="button" class="chip" data-val="De autor">De autor</button>
+          <button type="button" class="chip" data-val="Auténtica">Auténtica</button>
+          <button type="button" class="chip" data-val="Minimalista">Minimalista</button>
+          <button type="button" class="chip" data-val="Urbana">Urbana</button>
+          <button type="button" class="chip" data-val="Elegante">Elegante</button>
+          <button type="button" class="chip" data-val="Cercana">Cercana</button>
+          <button type="button" class="chip" data-val="Atrevida">Atrevida</button>
+          <button type="button" class="chip" data-val="Tradicional renovada">Tradicional renovada</button>
+          <button type="button" class="chip" data-val="Sensorial">Sensorial</button>
+        </div>
+      </div>
+
+      <div class="q-group">
+        <label class="q-label" for="b3_not">3 palabras que JAMÁS deberían asociar con tu marca</label>
+        <input id="b3_not" type="text" placeholder="Ej. Genérica, barata, fría, aburrida, copiada..." oninput="saveState()" />
+      </div>
+    </section>
+
+    <!-- BLOQUE 4 -->
+    <section class="block-card" data-block="4">
+      <div class="block-head">
+        <div>
+          <div class="block-num">Bloque 4 de 7</div>
+          <h2 class="block-title">Producto Estrella, Experiencia &amp; Diferencial</h2>
+          <p class="block-goal">Qué vendes mejor y por qué alguien debería elegirte frente a otro local.</p>
+        </div>
+        <div class="block-head-actions no-print">
+          <a class="btn btn-wa-block" data-wa-block="4" data-wa-title="Producto Estrella y Diferencial" href="https://wa.me/51990518451" target="_blank" rel="noopener noreferrer" onclick="markAudioSent(4)">🎙️ Responder por Audio</a>
+          <button type="button" class="audio-done-toggle" data-audiobtn="4" onclick="toggleAudioDone(4)">○ Enviado por audio</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="q-group">
+          <label class="q-label" for="b4_star">Producto / plato insignia y Top 3 más pedidos</label>
+          <textarea id="b4_star" placeholder="Ej. Si solo pruebas 1 cosa: nuestra burger brioche ahumada / plato de autor. Top 3: ..." oninput="saveState()"></textarea>
+        </div>
+        <div class="q-group">
+          <label class="q-label" for="b4_diff">¿Qué hacen especialmente bien (ingrediente, técnica, empaque, ambiente)?</label>
+          <textarea id="b4_diff" placeholder="Ej. Todo el pan y las salsas son hechas en casa cada mañana con insumos de la región..." oninput="saveState()"></textarea>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="q-group">
+          <label class="q-label" for="b4_feel">¿Qué debe sentir alguien al entrar o abrir su pedido?</label>
+          <input id="b4_feel" type="text" placeholder="Ej. Antojo inmediato, calidez, detalle cuidado" oninput="saveState()" />
+        </div>
+        <div class="q-group">
+          <label class="q-label" for="b4_ticket">Ticket promedio aproximado por persona</label>
+          <input id="b4_ticket" type="text" placeholder="Ej. S/ 25 - S/ 45 por persona" oninput="saveState()" />
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 5 -->
+    <section class="block-card" data-block="5">
+      <div class="block-head">
+        <div>
+          <div class="block-num">Bloque 5 de 7</div>
+          <h2 class="block-title">Insights Reales del Cliente Final</h2>
+          <p class="block-goal">Quién compra, en qué momento te elige, qué elogia y qué lo frena hoy.</p>
+        </div>
+        <div class="block-head-actions no-print">
+          <a class="btn btn-wa-block" data-wa-block="5" data-wa-title="Insights de tus Clientes" href="https://wa.me/51990518451" target="_blank" rel="noopener noreferrer" onclick="markAudioSent(5)">🎙️ Responder por Audio</a>
+          <button type="button" class="audio-done-toggle" data-audiobtn="5" onclick="toggleAudioDone(5)">○ Enviado por audio</button>
+        </div>
+      </div>
+
+      <div class="q-group">
+        <label class="q-label">¿Quién te compra hoy y a quién quieres atraer más?</label>
+        <div class="chips-wrap" data-chip-group="b5_audience" data-multi="true">
+          <button type="button" class="chip" data-val="Público local joven">Locales jóvenes</button>
+          <button type="button" class="chip" data-val="Familias">Familias</button>
+          <button type="button" class="chip" data-val="Parejas / citas">Parejas / citas</button>
+          <button type="button" class="chip" data-val="Turistas nacionales">Turistas nacionales</button>
+          <button type="button" class="chip" data-val="Turistas extranjeros">Turistas extranjeros</button>
+          <button type="button" class="chip" data-val="Oficinistas / trabajo">Oficinistas / trabajo</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="q-group">
+          <label class="q-label" for="b5_occasion">¿En qué ocasión te eligen y qué elogian siempre?</label>
+          <textarea id="b5_occasion" placeholder="Ej. Cenas de viernes o antojo de noche. Siempre dicen: 'la carne está jugosa y no empalaga'..." oninput="saveState()"></textarea>
+        </div>
+        <div class="q-group">
+          <label class="q-label" for="b5_friction">¿Por qué crees que alguien te ve y TODAVÍA no entra o no pide?</label>
+          <textarea id="b5_friction" placeholder="Ej. No entienden dónde queda la puerta, no ven precios claros o las fotos actuales no hacen justicia..." oninput="saveState()"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 6 -->
+    <section class="block-card" data-block="6">
+      <div class="block-head">
+        <div>
+          <div class="block-num">Bloque 6 de 7</div>
+          <h2 class="block-title">Competencia, Referentes &amp; Universo Visual</h2>
+          <p class="block-goal">Inspiraciones, tono de voz, materiales previos y lo que no quieres parecer.</p>
+        </div>
+        <div class="block-head-actions no-print">
+          <a class="btn btn-wa-block" data-wa-block="6" data-wa-title="Competencia, Referentes y Tono" href="https://wa.me/51990518451" target="_blank" rel="noopener noreferrer" onclick="markAudioSent(6)">🎙️ Responder por Audio</a>
+          <button type="button" class="audio-done-toggle" data-audiobtn="6" onclick="toggleAudioDone(6)">○ Enviado por audio</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="q-group">
+          <label class="q-label" for="b6_comp">2 o 3 competidores directos (qué hacen bien / qué les falta)</label>
+          <textarea id="b6_comp" placeholder="Ej. Local X tiene buenas fotos pero sabor estándar; Local Y..." oninput="saveState()"></textarea>
+        </div>
+        <div class="q-group">
+          <label class="q-label" for="b6_refs">Marcas que admiras (y qué NO quieres parecer)</label>
+          <textarea id="b6_refs" placeholder="Ej. Me gusta el estilo limpio de [marca]; NO quiero colores neón ni videos con bailes forzados..." oninput="saveState()"></textarea>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="q-group">
+          <label class="q-label">Tono de voz e idiomas</label>
+          <div class="chips-wrap" data-chip-group="b6_tone" data-multi="true">
+            <button type="button" class="chip" data-val="De tú (cercano)">De tú (cercano)</button>
+            <button type="button" class="chip" data-val="De usted (sobrio)">De usted (sobrio)</button>
+            <button type="button" class="chip" data-val="Editorial / elegante">Editorial / elegante</button>
+            <button type="button" class="chip" data-val="Ágil y directo">Ágil y directo</button>
+            <button type="button" class="chip" data-val="Español + Inglés (turistas)">Español + Inglés</button>
+          </div>
+        </div>
+        <div class="q-group">
+          <label class="q-label" for="b6_assets">¿Qué materiales ya tienes hoy? (logo, carta, colores, fotos)</label>
+          <input id="b6_assets" type="text" placeholder="Ej. Tenemos logo en PNG y carta impresa, queremos renovarlo" oninput="saveState()" />
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 7 -->
+    <section class="block-card" data-block="7">
+      <div class="block-head">
+        <div>
+          <div class="block-num">Bloque 7 de 7</div>
+          <h2 class="block-title">Pilares de Contenido, Web &amp; Sesión en Tu Local</h2>
+          <p class="block-goal">Preparación para grabar con equipo propio (Nikon D3500 · 50mm f/1.4 · Insta360 X4) o armar tu web.</p>
+        </div>
+        <div class="block-head-actions no-print">
+          <a class="btn btn-wa-block" data-wa-block="7" data-wa-title="Contenido, Web y Sesión de Grabación" href="https://wa.me/51990518451" target="_blank" rel="noopener noreferrer" onclick="markAudioSent(7)">🎙️ Responder por Audio</a>
+          <button type="button" class="audio-done-toggle" data-audiobtn="7" onclick="toggleAudioDone(7)">○ Enviado por audio</button>
+        </div>
+      </div>
+
+      <div class="q-group">
+        <label class="q-label">De los 5 pilares de IDÉNTA, ¿cuáles priorizamos este mes?</label>
+        <div class="chips-wrap" data-chip-group="b7_pillars" data-multi="true">
+          <button type="button" class="chip" data-val="Producto">Producto</button>
+          <button type="button" class="chip" data-val="Historia y personas">Historia y personas</button>
+          <button type="button" class="chip" data-val="Experiencia en el local">Experiencia</button>
+          <button type="button" class="chip" data-val="Comunidad / reseñas">Comunidad</button>
+          <button type="button" class="chip" data-val="Oferta, menú y horarios">Oferta y horarios</button>
+        </div>
+      </div>
+
+      <div class="q-group">
+        <label class="q-label">¿Cómo prefieren salir en cámara?</label>
+        <div class="chips-wrap" data-chip-group="b7_camera" data-multi="false">
+          <button type="button" class="chip" data-val="Equipo / dueño hablando a cámara">Equipo / dueño hablando</button>
+          <button type="button" class="chip" data-val="Solo manos, cocina y producto">Solo manos, cocina y producto</button>
+          <button type="button" class="chip" data-val="Voz en off + tomas de cocina">Voz en off + tomas</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="q-group">
+          <label class="q-label" for="b7_shoot">Mejores días/horas para grabar y platos clave listos</label>
+          <input id="b7_shoot" type="text" placeholder="Ej. Martes o miércoles 10:30 am · 4 platos estrella + barra" oninput="saveState()" />
+        </div>
+        <div class="q-group">
+          <label class="q-label" for="b7_web">Si contrataste Web: botón #1 y estado de tu menú/dominio</label>
+          <input id="b7_web" type="text" placeholder="Ej. Botón WhatsApp + Mapa · Ya tenemos menú con precios en PDF" oninput="saveState()" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Finish Panel -->
+    <section class="finish-panel no-print">
+      <div style="font-size:11.5px;letter-spacing:0.18em;text-transform:uppercase;color:var(--lima);font-weight:700;">
+        IDÉNTA · Paso final
+      </div>
+      <h2>¿Listo? Envía al Correo + WhatsApp</h2>
+      <p style="margin:0;font-size:13.5px;opacity:0.92;max-width:720px;">
+        Al presionar el botón verde, el briefing se envía automáticamente al correo configurado y luego te redirige a WhatsApp (<strong>+51 990 518 451</strong>) con todas tus respuestas listas para enviar (y mandar tus audios si dejaste bloques por voz).
+      </p>
+
+      <div class="wa-config-row">
+        <div>
+          <label for="emailInput">📧 Correo de destino:</label>
+          <input id="emailInput" type="email" value="adriancespedes999o@gmail.com" placeholder="adriancespedes999o@gmail.com" oninput="saveState()" />
+        </div>
+        <div>
+          <label for="waPhoneInput">📱 WhatsApp de destino (Perú):</label>
+          <input id="waPhoneInput" type="text" value="990 518 451" placeholder="990 518 451" oninput="saveState()" />
+        </div>
+      </div>
+
+      <div id="submitStatus" class="submit-status"></div>
+
+      <div class="live-preview-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:12.5px;color:var(--lima);">📄 Resumen generado en vivo (listo para enviar o copiar):</strong>
+          <span style="font-size:11.5px;opacity:0.8;">Se actualiza mientras escribes o marcas opciones</span>
+        </div>
+        <textarea id="liveSummaryBox" readonly onclick="this.select()"></textarea>
+      </div>
+
+      <div class="finish-actions">
+        <button type="button" id="sendDualBtn" class="btn btn-lima" onclick="submitAndRedirect()">🚀 Enviar a Correo + Redirigir a WhatsApp</button>
+        <a id="waFullBtn" href="https://wa.me/51990518451" target="_blank" rel="noopener noreferrer" class="btn btn-light">💬 Abrir solo WhatsApp (990 518 451)</a>
+        <a id="mailtoBtn" href="mailto:adriancespedes999o@gmail.com" class="btn">📧 Abrir App de Correo</a>
+        <button type="button" class="btn" onclick="copyBrief()">📋 Copiar Texto</button>
+        <button type="button" class="btn" onclick="downloadBriefTxt()">⬇️ Descargar (.txt)</button>
+        <button type="button" class="btn" onclick="resetForm()">↺ Limpiar todo</button>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="toast" class="toast">Listo</div>
+
+  <script>
+    const DEFAULT_WA_DISPLAY = '990 518 451';
+    const DEFAULT_EMAIL = 'adriancespedes999o@gmail.com';
+    const STORAGE_KEY = 'identa_briefing_v2';
+
+    const TEXT_FIELDS = [
+      'b1_name', 'b1_location', 'b1_channels', 'b1_decisor',
+      'b2_success', 'b2_fears',
+      'b3_story', 'b3_memory', 'b3_not',
+      'b4_star', 'b4_diff', 'b4_feel', 'b4_ticket',
+      'b5_occasion', 'b5_friction',
+      'b6_comp', 'b6_refs', 'b6_assets',
+      'b7_shoot', 'b7_web'
+    ];
+
+    const AUDIO_PROMPTS = {
+      1: 'Nombre del local, ubicación/horarios, etapa actual y quién aprueba.',
+      2: 'Qué te urge primero (marca/contenido/web), paquete, meta en 3 meses y qué experiencias evitar.',
+      3: 'Historia de cómo nació, significado del nombre, 3 palabras que definen tu marca y 3 que jamás usarías.',
+      4: 'Producto insignia, top 3, diferencial oculto, sensación al entrar y ticket promedio.',
+      5: 'Quién compra hoy, a quién quieres atraer, ocasión de consumo, qué elogian y qué duda frena al cliente.',
+      6: 'Competidores, marcas que admiras, qué NO parecer, tono de voz y materiales existentes.',
+      7: 'Pilares prioritarios, quién sale en cámara, mejores días/horas para grabar y datos web.'
+    };
+
+    const PKG_MAP = {
+      'mini-marca': 'Mini Marca (S/ 450 único)',
+      'esencial': 'Redes Esencial (S/ 250/mes)',
+      'activo': 'Redes Activo (S/ 500/mes)',
+      'crecimiento': 'Redes Crecimiento (S/ 800/mes)',
+      'web-menu': 'Página Menú Básica (Hasta S/ 800)',
+      'web-enlaces': 'Página de Enlaces (S/ 400)'
+    };
+
+    let appState = {
+      waPhone: DEFAULT_WA_DISPLAY,
+      email: DEFAULT_EMAIL,
+      text: {},
+      chips: {},
+      audioBlocks: {}
+    };
+
+    function normalizePeruPhone(raw) {
+      const digits = (raw || DEFAULT_WA_DISPLAY).replace(/\D/g, '');
+      if (!digits) return '51990518451';
+      return digits.startsWith('51') ? digits : '51' + digits;
+    }
+
+    function applyQueryPackages() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const waParam = params.get('wa');
+        if (waParam && waParam.trim()) {
+          appState.waPhone = waParam.trim();
+        }
+        const pkgsRaw = params.get('pkgs');
+        if (!pkgsRaw) return;
+        const mapped = pkgsRaw.split(',').map(k => PKG_MAP[k.trim()]).filter(Boolean);
+        if (mapped.length) {
+          appState.chips = appState.chips || {};
+          const existing = appState.chips['b2_package'] || [];
+          appState.chips['b2_package'] = Array.from(new Set([...existing, ...mapped]));
+        }
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('identa_briefing_v1');
+        if (raw) appState = JSON.parse(raw);
+      } catch (e) {}
+
+      applyQueryPackages();
+
+      const waInput = document.getElementById('waPhoneInput');
+      if (waInput) waInput.value = appState.waPhone || DEFAULT_WA_DISPLAY;
+      const emailInput = document.getElementById('emailInput');
+      if (emailInput) emailInput.value = appState.email || DEFAULT_EMAIL;
+
+      TEXT_FIELDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = (appState.text && appState.text[id]) ? appState.text[id] : '';
+      });
+
+      document.querySelectorAll('.chips-wrap').forEach(group => {
+        const key = group.dataset.chipGroup;
+        const selected = (appState.chips && appState.chips[key]) || [];
+        group.querySelectorAll('.chip').forEach(btn => {
+          btn.classList.toggle('selected', selected.includes(btn.dataset.val));
+        });
+      });
+
+      renderAudioBadges();
+      syncAllLinksAndPreview();
+    }
+
+    function renderAudioBadges() {
+      for (let i = 1; i <= 7; i++) {
+        const active = !!(appState.audioBlocks && appState.audioBlocks[i]);
+        const btn = document.querySelector(`[data-audiobtn="${i}"]`);
+        if (btn) {
+          btn.classList.toggle('active', active);
+          btn.textContent = active ? '✓ Enviado por audio' : '○ Enviado por audio';
+        }
+      }
+    }
+
+    function saveState() {
+      appState.text = appState.text || {};
+      const waInput = document.getElementById('waPhoneInput');
+      const emailInput = document.getElementById('emailInput');
+      appState.waPhone = waInput ? (waInput.value.trim() || DEFAULT_WA_DISPLAY) : DEFAULT_WA_DISPLAY;
+      appState.email = emailInput ? (emailInput.value.trim() || DEFAULT_EMAIL) : DEFAULT_EMAIL;
+      TEXT_FIELDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) appState.text[id] = el.value;
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+      syncAllLinksAndPreview();
+    }
+
+    document.querySelectorAll('.chips-wrap').forEach(group => {
+      const key = group.dataset.chipGroup;
+      const isMulti = group.dataset.multi === 'true';
+      group.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.chips = appState.chips || {};
+          let current = appState.chips[key] || [];
+          const val = btn.dataset.val;
+          if (isMulti) {
+            current = current.includes(val) ? current.filter(v => v !== val) : [...current, val];
+          } else {
+            current = current.includes(val) ? [] : [val];
+          }
+          appState.chips[key] = current;
+          group.querySelectorAll('.chip').forEach(b => {
+            b.classList.toggle('selected', current.includes(b.dataset.val));
+          });
+          saveState();
+        });
+      });
+    });
+
+    function toggleAudioDone(num) {
+      appState.audioBlocks = appState.audioBlocks || {};
+      appState.audioBlocks[num] = !appState.audioBlocks[num];
+      renderAudioBadges();
+      saveState();
+    }
+
+    function markAudioSent(num) {
+      appState.audioBlocks = appState.audioBlocks || {};
+      appState.audioBlocks[num] = true;
+      renderAudioBadges();
+      saveState();
+    }
+
+    function updateProgress() {
+      let completed = 0;
+      for (let i = 1; i <= 7; i++) {
+        const card = document.querySelector(`[data-block="${i}"]`);
+        let hasData = !!(appState.audioBlocks && appState.audioBlocks[i]);
+        if (!hasData && card) {
+          card.querySelectorAll('input, textarea').forEach(el => {
+            if (el.value.trim()) hasData = true;
+          });
+          card.querySelectorAll('.chip.selected').forEach(() => { hasData = true; });
+        }
+        if (hasData) completed++;
+      }
+      const pct = Math.round((completed / 7) * 100);
+      document.getElementById('progressText').textContent = `${completed} de 7 bloques iniciados (${pct}%)`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+    }
+
+    function toggleAudioGuide() {
+      const box = document.getElementById('audioGuideBox');
+      box.classList.toggle('open');
+      if (box.classList.contains('open')) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function buildSummaryText() {
+      const g = id => (document.getElementById(id)?.value || '').trim();
+      const c = key => ((appState.chips && appState.chips[key]) || []).join(', ');
+      const au = num => (appState.audioBlocks && appState.audioBlocks[num]);
+
+      const sections = [
+        {
+          title: `*1. NEGOCIO & DECISOR*${au(1) ? ' [🎙️ Audio]' : ''}`,
+          items: [
+            g('b1_name') ? `• Marca: ${g('b1_name')}` : '',
+            g('b1_location') ? `• Ubicación/Horarios: ${g('b1_location')}` : '',
+            c('b1_stage') ? `• Etapa: ${c('b1_stage')}` : '',
+            g('b1_channels') ? `• Canales: ${g('b1_channels')}` : '',
+            g('b1_decisor') ? `• Decisor: ${g('b1_decisor')}` : ''
+          ],
+          audio: au(1)
+        },
+        {
+          title: `*2. QUÉ QUIERE EL COMPRADOR*${au(2) ? ' [🎙️ Audio]' : ''}`,
+          items: [
+            c('b2_urgency') ? `• Urgencia: ${c('b2_urgency')}` : '',
+            c('b2_package') ? `• Paquete de interés: ${c('b2_package')}` : '',
+            c('b2_goal') ? `• Objetivo 90 días: ${c('b2_goal')}` : '',
+            g('b2_success') ? `• Éxito esperado: ${g('b2_success')}` : '',
+            g('b2_fears') ? `• Alertas / Fechas: ${g('b2_fears')}` : ''
+          ],
+          audio: au(2)
+        },
+        {
+          title: `*3. HISTORIA & PERSONALIDAD*${au(3) ? ' [🎙️ Audio]' : ''}`,
+          items: [
+            g('b3_story') ? `• Historia / Nombre: ${g('b3_story')}` : '',
+            g('b3_memory') ? `• Frase de recomendación deseada: ${g('b3_memory')}` : '',
+            c('b3_traits') ? `• Rasgos SÍ: ${c('b3_traits')}` : '',
+            g('b3_not') ? `• Rasgos NO: ${g('b3_not')}` : ''
+          ],
+          audio: au(3)
+        },
+        {
+          title: `*4. PRODUCTO & DIFERENCIAL*${au(4) ? ' [🎙️ Audio]' : ''}`,
+          items: [
+            g('b4_star') ? `• Estrella / Top 3: ${g('b4_star')}` : '',
+            g('b4_diff') ? `• Diferencial real: ${g('b4_diff')}` : '',
+            g('b4_feel') ? `• Sensación: ${g('b4_feel')}` : '',
+            g('b4_ticket') ? `• Ticket promedio: ${g('b4_ticket')}` : ''
+          ],
+          audio: au(4)
+        },
+        {
+          title: `*5. INSIGHTS DEL CLIENTE*${au(5) ? ' [🎙️ Audio]' : ''}`,
+          items: [
+            c('b5_audience') ? `• Público: ${c('b5_audience')}` : '',
+            g('b5_occasion') ? `• Ocasión y elogios: ${g('b5_occasion')}` : '',
+            g('b5_friction') ? `• Fricciones / dudas: ${g('b5_friction')}` : ''
+          ],
+          audio: au(5)
+        },
+        {
+          title: `*6. COMPETENCIA & UNIVERSO VISUAL*${au(6) ? ' [🎙️ Audio]' : ''}`,
+          items: [
+            g('b6_comp') ? `• Competencia: ${g('b6_comp')}` : '',
+            g('b6_refs') ? `• Referentes / Líneas rojas: ${g('b6_refs')}` : '',
+            c('b6_tone') ? `• Tono e idiomas: ${c('b6_tone')}` : '',
+            g('b6_assets') ? `• Materiales actuales: ${g('b6_assets')}` : ''
+          ],
+          audio: au(6)
+        },
+        {
+          title: `*7. CONTENIDO, WEB & SESIÓN*${au(7) ? ' [🎙️ Audio]' : ''}`,
+          items: [
+            c('b7_pillars') ? `• Pilares prioridad: ${c('b7_pillars')}` : '',
+            c('b7_camera') ? `• Cámara: ${c('b7_camera')}` : '',
+            g('b7_shoot') ? `• Grabación: ${g('b7_shoot')}` : '',
+            g('b7_web') ? `• Web: ${g('b7_web')}` : ''
+          ],
+          audio: au(7)
+        }
+      ];
+
+      const filled = [];
+      sections.forEach(sec => {
+        const activeItems = sec.items.filter(Boolean);
+        if (activeItems.length || sec.audio) {
+          filled.push(sec.title);
+          if (activeItems.length) filled.push(...activeItems);
+          else filled.push('• (Respondido por nota de voz)');
+          filled.push('');
+        }
+      });
+
+      if (!filled.length) {
+        return 'Hola IDÉNTA, quiero completar mi Briefing de Marca y Servicio. ¿Coordinamos por aquí?';
+      }
+
+      return `*BRIEFING DE MARCA & SERVICIO · IDÉNTA*\n\n${filled.join('\n').trim()}`;
+    }
+
+    function syncAllLinksAndPreview() {
+      updateProgress();
+
+      const rawDisplay = (document.getElementById('waPhoneInput')?.value || DEFAULT_WA_DISPLAY).trim() || DEFAULT_WA_DISPLAY;
+      const emailTarget = (document.getElementById('emailInput')?.value || DEFAULT_EMAIL).trim() || DEFAULT_EMAIL;
+      const phoneWa = normalizePeruPhone(rawDisplay);
+      const summary = buildSummaryText();
+      const brand = (document.getElementById('b1_name')?.value || '').trim();
+
+      const liveBox = document.getElementById('liveSummaryBox');
+      if (liveBox) liveBox.value = summary;
+
+      const waUrl = `https://wa.me/${phoneWa}?text=${encodeURIComponent(summary)}`;
+      const waFullBtn = document.getElementById('waFullBtn');
+      if (waFullBtn) {
+        waFullBtn.href = waUrl;
+        waFullBtn.textContent = `💬 Abrir solo WhatsApp (${rawDisplay})`;
+      }
+
+      const mailSubject = `Nuevo Briefing IDÉNTA${brand ? ' — ' + brand : ''}`;
+      const mailtoBtn = document.getElementById('mailtoBtn');
+      if (mailtoBtn) {
+        mailtoBtn.href = `mailto:${encodeURIComponent(emailTarget)}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(summary)}`;
+      }
+
+      const waGuideBtn = document.getElementById('waAudioGuideBtn');
+      if (waGuideBtn) {
+        waGuideBtn.href = `https://wa.me/${phoneWa}?text=${encodeURIComponent('Hola IDÉNTA, te mando mi briefing por audio en 4 notas de voz:')}`;
+      }
+      document.querySelectorAll('[data-wa-display]').forEach(el => {
+        el.textContent = rawDisplay;
+      });
+
+      const prefix = brand ? ` (${brand})` : '';
+      document.querySelectorAll('[data-wa-block]').forEach(link => {
+        const num = link.dataset.waBlock;
+        const title = link.dataset.waTitle || '';
+        const msg = `Hola IDÉNTA, te respondo por audio el *Bloque ${num}: ${title}*${prefix}.\nGuía: ${AUDIO_PROMPTS[num]}\n\n(Aquí abajo mando mi nota de voz 👇)`;
+        link.href = `https://wa.me/${phoneWa}?text=${encodeURIComponent(msg)}`;
+      });
+    }
+
+    function setSubmitStatus(message, isWarn = false) {
+      const el = document.getElementById('submitStatus');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.toggle('warn', isWarn);
+      el.classList.add('show');
+    }
+
+    function buildStructuredPayload(summary) {
+      const g = id => (document.getElementById(id)?.value || '').trim();
+      const c = key => ((appState.chips && appState.chips[key]) || []).join(', ');
+      const brand = g('b1_name') || 'Sin nombre definido';
+      return {
+        _subject: `Nuevo Briefing IDÉNTA — ${brand}`,
+        _template: 'table',
+        _captcha: 'false',
+        Marca: brand,
+        Ubicacion_y_Horarios: g('b1_location'),
+        Etapa: c('b1_stage'),
+        Canales: g('b1_channels'),
+        Decisor: g('b1_decisor'),
+        Urgencia: c('b2_urgency'),
+        Paquete_Interes: c('b2_package'),
+        Objetivo_90_Dias: c('b2_goal'),
+        Exito_Esperado: g('b2_success'),
+        Alertas_y_Fechas: g('b2_fears'),
+        Historia_y_Nombre: g('b3_story'),
+        Frase_Recomendacion: g('b3_memory'),
+        Personalidad_SI: c('b3_traits'),
+        Personalidad_NO: g('b3_not'),
+        Producto_Estrella_Top3: g('b4_star'),
+        Diferencial_Real: g('b4_diff'),
+        Sensacion_Deseada: g('b4_feel'),
+        Ticket_Promedio: g('b4_ticket'),
+        Publico: c('b5_audience'),
+        Ocasion_y_Elogios: g('b5_occasion'),
+        Fricciones_y_Dudas: g('b5_friction'),
+        Competencia: g('b6_comp'),
+        Referentes_y_Lineas_Rojas: g('b6_refs'),
+        Tono_e_Idiomas: c('b6_tone'),
+        Materiales_Actuales: g('b6_assets'),
+        Pilares_Prioridad: c('b7_pillars'),
+        Camara: c('b7_camera'),
+        Grabacion: g('b7_shoot'),
+        Web: g('b7_web'),
+        Resumen_Completo: summary
+      };
+    }
+
+    async function submitAndRedirect() {
+      saveState();
+      const rawDisplay = (document.getElementById('waPhoneInput')?.value || DEFAULT_WA_DISPLAY).trim() || DEFAULT_WA_DISPLAY;
+      const emailTarget = (document.getElementById('emailInput')?.value || DEFAULT_EMAIL).trim() || DEFAULT_EMAIL;
+      const phoneWa = normalizePeruPhone(rawDisplay);
+      const summary = buildSummaryText();
+      const waUrl = `https://wa.me/${phoneWa}?text=${encodeURIComponent(summary)}`;
+      const btn = document.getElementById('sendDualBtn');
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '⏳ Enviando al correo y preparando WhatsApp...';
+      }
+
+      if (window.location.protocol === 'file:') {
+        setSubmitStatus(
+          `⚠️ Abriste el archivo directo en tu PC (file://). El envío automático al correo funciona al subirlo a un hosting web (ej. Netlify / GitHub Pages). Redirigiendo a WhatsApp (+51 ${rawDisplay}) y dejando listo el botón "Abrir App de Correo" para ${emailTarget}...`,
+          true
+        );
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '🚀 Enviar a Correo + Redirigir a WhatsApp';
+        }
+        setTimeout(() => { window.location.href = waUrl; }, 900);
+        return;
+      }
+
+      setSubmitStatus(`📤 Enviando briefing a ${emailTarget}...`);
+      let emailOk = false;
+
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5000);
+        const resp = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(emailTarget)}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(buildStructuredPayload(summary)),
+          keepalive: true,
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (resp.ok) {
+          emailOk = true;
+        }
+      } catch (e) {}
+
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '🚀 Enviar a Correo + Redirigir a WhatsApp';
+      }
+
+      if (emailOk) {
+        setSubmitStatus(`✅ Copia enviada a ${emailTarget}. Redirigiendo a WhatsApp (+51 ${rawDisplay})...`);
+      } else {
+        setSubmitStatus(
+          `⚠️ No se pudo confirmar el envío automático al correo (si es tu primer envío, revisa el correo de activación de FormSubmit en ${emailTarget} o usa "Abrir App de Correo"). Redirigiendo a WhatsApp (+51 ${rawDisplay})...`,
+          true
+        );
+      }
+
+      setTimeout(() => {
+        window.location.href = waUrl;
+      }, 900);
+    }
+
+    function fallbackCopyFromBox(text) {
+      const box = document.getElementById('liveSummaryBox');
+      if (box) {
+        box.value = text;
+        box.focus();
+        box.select();
+        try {
+          if (document.execCommand('copy')) {
+            showToast('Briefing copiado: pégalo en WhatsApp o acá');
+            return true;
+          }
+        } catch (e) {}
+      }
+      return false;
+    }
+
+    function copyBrief() {
+      const text = buildSummaryText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Briefing copiado al portapapeles');
+        }).catch(() => {
+          if (!fallbackCopyFromBox(text)) showToast('Selecciona el recuadro de abajo y presiona Ctrl+C');
+        });
+      } else {
+        if (!fallbackCopyFromBox(text)) showToast('Selecciona el recuadro de abajo y presiona Ctrl+C');
+      }
+    }
+
+    function copyAudioScript() {
+      const script = [
+        'Hola IDÉNTA, te respondo en 4 audios:',
+        '🎙️ Audio 1 — Qué busco (marca/contenido/web), meta a 3 meses y qué evitar.',
+        '🎙️ Audio 2 — Historia del negocio, significado del nombre, producto estrella y 3 palabras de personalidad.',
+        '🎙️ Audio 3 — Quién compra hoy, ocasión, qué elogian y qué duda frena al cliente.',
+        '🎙️ Audio 4 — 2 marcas que admiro, quién sale en cámara y horarios de grabación.'
+      ].join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(script).then(() => showToast('Guía de 4 audios copiada')).catch(() => fallbackCopyFromBox(script));
+      } else {
+        fallbackCopyFromBox(script);
+      }
+    }
+
+    function downloadBriefTxt() {
+      const text = buildSummaryText();
+      const rawName = (document.getElementById('b1_name')?.value || 'marca').trim().toLowerCase().replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '');
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `briefing-identa-${rawName || 'cliente'}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Archivo .txt descargado');
+    }
+
+    function resetForm() {
+      if (!confirm('¿Seguro que quieres borrar todas las respuestas guardadas en este navegador?')) return;
+      appState = { waPhone: DEFAULT_WA_DISPLAY, email: DEFAULT_EMAIL, text: {}, chips: {}, audioBlocks: {} };
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem('identa_briefing_v1');
+      TEXT_FIELDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      loadState();
+      showToast('Formulario limpiado');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    loadState();
+  </script>
+</body>
+</html>
